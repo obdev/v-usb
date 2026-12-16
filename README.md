@@ -1,7 +1,33 @@
-# What is V-USB?
+# What is V-USB-X?
 
-V-USB is a firmware-only USB driver for Atmel's AVR microcontrollers.
-For more information please visit <http://www.obdev.at/vusb/>.
+V-USB-X is a firmware-only USB driver adding support for
+new AVR microcontroller architectures. (AVRxt & AVRxm)
+Original V-USB was designed for legacy AVR architectures (AVRe, AVRe+)
+
+Their is currently 4 AVR architectures:
+• AVRe / AVRe+: Legacy/classic AVR — classic ATmega (e.g., ATmega8, ATmega328P, ATmega2560), classic ATtiny (e.g., ATtiny25/45/85, ATtiny24/44/84, ATtiny2313), and legacy AT90USB/AT90CAN/AT90PWM series.
+• AVRxt: Modern AVR — tinyAVR 0/1/2-series, megaAVR 0-series (e.g., ATmega4809), AVR Dx-series (DA, DB, DD, DU), and AVR Ex-series (EA, EB).
+• AVRxm: AVR XMEGA — ATxmega A, B, C, D, and E series (e.g., ATxmega128A1U, ATxmega32E5).
+• AVRrc: Reduced Core (16 registers R16–R31 and a reduced instruction set) — ATtiny4, ATtiny5, ATtiny9, ATtiny10, ATtiny20, ATtiny40, ATtiny102, and ATtiny104.
+
+Current Release Status support
+AVRe:  Supported Now
+AVRe+: Supported Now
+AVRxt: Supported Now
+AVRxm: In development now
+AVRrc: Possible future development
+
+Based on original code from V-USB <http://www.obdev.at/vusb/>.
+
+# What is so different on new AVR architectures?
+AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
+- Does NOT clear interrupt flags on ISR entry.
+- Has different cycle counts for many opcodes.
+- You must use the new VPORT for bit access routines.
+- general-purpose register file has its own separate address space,
+  it does NOT map to 0x0000 as legacy AVR does. As a result some
+  assembly code methods do not work on this architecture.
+- Does have four new GPIO registers, GPIO_GPIOR0 though GPIO_GPIOR3
 
 # What is in this Repository?
 
