@@ -527,15 +527,38 @@ int usbDescriptorStringSerialNumber[];
 #endif /* __ASSEMBLER__ */
 
 /* ------------------------------------------------------------------------- */
-/* ------------------------ General Purpose Macros ------------------------- */
+/* ------------------------ Architecture Setup ----------------------------- */
 /* ------------------------------------------------------------------------- */
 
 #define USB_CONCAT(a, b)            a ## b
 #define USB_CONCAT_EXPANDED(a, b)   USB_CONCAT(a, b)
 
+#if defined(ARCH_AVRE)
 #define USB_OUTPORT(name)           USB_CONCAT(PORT, name)
 #define USB_INPORT(name)            USB_CONCAT(PIN, name)
 #define USB_DDRPORT(name)           USB_CONCAT(DDR, name)
+#else
+/* Must use VPORT on AVRxt and AVRm architectures */
+#define USB_CONCAT3(a, b, c)        a ## b ## c
+#define USB_OUTPORT(name)           USB_CONCAT3(VPORT, name, _OUT)
+#define USB_INPORT(name)            USB_CONCAT3(VPORT, name, _IN)
+#define USB_DDRPORT(name)           USB_CONCAT3(VPORT, name, _DIR)
+/* Find the name of our GPIO registers for AVRxt AVRxm architecture */
+#if defined(GPIO_GPIOR0)
+    /* Found on tinyAVR 0/1/2-series and megaAVR 0-series (at 0x001C) */
+    #define GPIO_REG0   GPIO_GPIOR0
+    #define GPIO_REG1   GPIO_GPIOR1
+#elif defined(GPR_GPR0)
+    /* Found on AVR DA, DB, DD, DU, EA, EB series (at 0x001C) */
+    #define GPIO_REG0   GPR_GPR0
+    #define GPIO_REG1   GPR_GPR1
+#else
+    #error "Neither GPIO_GPIOR0 nor GPR_GPR0 is defined for this MCU"
+#endif
+/* for AVRxt AVRxm usbNewDeviceAddr is GPIO_GPIOR0 for "in" bit access */
+#define usbNewDeviceAddr  GPIO_REG0
+#endif
+
 /* The double-define trick above lets us concatenate strings which are
  * defined by macros.
  */

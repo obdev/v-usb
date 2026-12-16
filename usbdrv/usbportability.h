@@ -124,6 +124,27 @@ static inline void  sei(void)
 #   include <avr/pgmspace.h>
 #endif
 
+/* AVR architecture, important to include correct bitbang driver
+ * For __IAR_SYSTEMS_ICC__ or __CODEVISIONAVR__ you must MANUALLY
+ * define your architecture in usbconfig.h
+ */
+#if defined(__AVR_XMEGA__)
+  /* Both AVRxm and AVRxt define __AVR_XMEGA__ (__AVR_ARCH__ >= 102) */
+  #if (__AVR_ARCH__ == 103) || defined(RSTCTRL) || defined(CPUINT)
+    /* AVRxt: tinyAVR 0/1/2, megaAVR 0-series, AVR DA/DB/DD/DU/EA/EB */
+    #define ARCH_AVRXT 1
+  #else
+    /* AVRxm: ATxmega A/B/C/D/E series */
+    #define ARCH_AVRXM 1
+  #endif
+#elif (__AVR_ARCH__ == 100)
+  /* AVRrc: Reduced Core (ATtiny4/5/9/10/20/40/102/104) */
+  #define ARCH_AVRRC 1
+#else
+  /* AVRe / AVRe+: Classic ATmega and ATtiny (__AVR_ARCH__ 2..6, 25, 31, 35, 51) */
+  #define ARCH_AVRE 1
+#endif
+
 #if USB_CFG_DRIVER_FLASH_PAGE
 #   define USB_READ_FLASH(addr)    pgm_read_byte_far(((long)USB_CFG_DRIVER_FLASH_PAGE << 16) | (long)(addr))
 #else

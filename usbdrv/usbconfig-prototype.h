@@ -23,6 +23,53 @@ section at the end of this file).
 + Then edit it accordingly.
 */
 
+/* ---------------------------- Architecture Config ---------------------------- */
+
+/*
+ * Things to Know...
+ * AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
+ * - Does NOT clear flags on ISR exit.
+ * - Have different cycle counts for many opcodes.
+ * - You must use VPORT for bit access routines.
+ * - general-purpose register file has its own separate address space,
+ *   it does NOT map to 0x0000 as legacy AVR does.
+ * - Does have four new GPIO registers, GPIO_GPIOR0 though GPIO_GPIOR3
+ *
+ * NOTE:
+ * DO NOT use GPIO_GPIOR0 or GPIO_GPIOR1 (GPR_GPR0 or GPR_GPR1) in your program,
+ * because we are using them for V-USB in this library.
+ * 
+ * Architecture Config
+ * If you are using gcc-avr you do NOT need to manually define your ARCH_XXXX
+ * ARCH_ will automatically be figured out and defined based on your MCU.
+ * For __IAR_SYSTEMS_ICC__ or __CODEVISIONAVR__ you MUST use a define below
+ * Research what your architecture your AVR uses.
+ * Architecture info can also be found in AVR-Instruction-Set-Manual-DS40002198A.pdf
+ * 
+ * #define ARCH_AVRE  1
+ * ARCH_AVRE is legacy AVR architecture
+ * Attiny, Atmega, AT90S
+ * 
+ * #define ARCH_AVRXT 1
+ * ARCH_AVRXT is new AVR architecture
+ * tinyAVR 0,1,2-Series,
+ * megaAVR 0-Series,
+ * AVR Dx Family (24 MHz, up to 128 KB Flash)
+ * AVR Ex, SD, and LA Families
+ * 
+ * #define ARCH_AVRXM 1
+ * ARCH_AVRXT is new AVR architecture
+ * tinyAVR 0,1,2-Series,
+ * megaAVR 0-Series,
+ * AVR Dx Family (24 MHz, up to 128 KB Flash)
+ * AVR Ex, SD, and LA Families
+ * 
+ * #define ARCH_AVRRC 1
+ * ARCH_AVRE is reduced instruction AVR architecture
+ * attiny4, attiny5, attiny9, attiny10, attiny20, attiny40, attiny102, attiny104
+ * NOTE: This Architecture is NOT YET supported.
+ */
+
 /* ---------------------------- Hardware Config ---------------------------- */
 
 #define USB_CFG_IOPORTNAME      D
