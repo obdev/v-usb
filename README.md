@@ -14,7 +14,7 @@ Their is currently 4 AVR architectures:
 - AVRe:  Supported Now
 - AVRe+: Supported Now
 - AVRxt: Supported Now
-- AVRxm: In development now
+- AVRxm: Supported Now
 - AVRrc: Possible future development
 
 Based on original code from V-USB <http://www.obdev.at/vusb/>.
