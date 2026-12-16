@@ -5,17 +5,17 @@ new AVR microcontroller architectures. (AVRxt & AVRxm)
 Original V-USB was designed for legacy AVR architectures (AVRe, AVRe+)
 
 Their is currently 4 AVR architectures:
-• AVRe / AVRe+: Legacy/classic AVR — classic ATmega (e.g., ATmega8, ATmega328P, ATmega2560), classic ATtiny (e.g., ATtiny25/45/85, ATtiny24/44/84, ATtiny2313), and legacy AT90USB/AT90CAN/AT90PWM series.
-• AVRxt: Modern AVR — tinyAVR 0/1/2-series, megaAVR 0-series (e.g., ATmega4809), AVR Dx-series (DA, DB, DD, DU), and AVR Ex-series (EA, EB).
-• AVRxm: AVR XMEGA — ATxmega A, B, C, D, and E series (e.g., ATxmega128A1U, ATxmega32E5).
-• AVRrc: Reduced Core (16 registers R16–R31 and a reduced instruction set) — ATtiny4, ATtiny5, ATtiny9, ATtiny10, ATtiny20, ATtiny40, ATtiny102, and ATtiny104.
+- AVRe / AVRe+: Legacy/classic AVR — classic ATmega (e.g., ATmega8, ATmega328P, ATmega2560), classic ATtiny (e.g., ATtiny25/45/85, ATtiny24/44/84, ATtiny2313), and legacy AT90USB/AT90CAN/AT90PWM series.
+- AVRxt: Modern AVR — tinyAVR 0/1/2-series, megaAVR 0-series (e.g., ATmega4809), AVR Dx-series (DA, DB, DD, DU), and AVR Ex-series (EA, EB).
+- AVRxm: AVR XMEGA — ATxmega A, B, C, D, and E series (e.g., ATxmega128A1U, ATxmega32E5).
+- AVRrc: Reduced Core (16 registers R16–R31 and a reduced instruction set) — ATtiny4, ATtiny5, ATtiny9, ATtiny10, ATtiny20, ATtiny40, ATtiny102, and ATtiny104.
 
-Current Release Status support
-AVRe:  Supported Now
-AVRe+: Supported Now
-AVRxt: Supported Now
-AVRxm: In development now
-AVRrc: Possible future development
+# Current Release Status support
+- AVRe:  Supported Now
+- AVRe+: Supported Now
+- AVRxt: Supported Now
+- AVRxm: In development now
+- AVRrc: Possible future development
 
 Based on original code from V-USB <http://www.obdev.at/vusb/>.
 
