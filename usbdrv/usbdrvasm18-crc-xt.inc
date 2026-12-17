@@ -194,8 +194,9 @@ haveTwoBitsK:
     ldi     x2, 1<<USBPLUS      ;[6] [rx loop init] current line state is K state. D+=="1", D-=="0"
     push    x5                  ;[7] ;IMPORTANT AVRxt -1 cycle (1 cycle)
     push    cnt                 ;[8] ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    nop2                        ;[9,10] ;IMPORTANT added nop2 for AVRxt
-    ldi     cnt, USB_BUFSIZE    ;[11]
+    ldi     cnt, USB_BUFSIZE    ;[9]
+    nop2                        ;[10,11] ;IMPORTANT added nop2 for AVRxt
+    
 
 
 ;--------------------------------------------------------------------------------------------------------------

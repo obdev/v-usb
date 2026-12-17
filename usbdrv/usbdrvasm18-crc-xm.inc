@@ -194,8 +194,8 @@ haveTwoBitsK:
     ldi     x2, 1<<USBPLUS      ;[6] [rx loop init] current line state is K state. D+=="1", D-=="0"
     push    x5                  ;[7] 
     push    cnt                 ;[8] 
-    nop2                        ;[9,10] 
-    ldi     cnt, USB_BUFSIZE    ;[11]
+    ldi     cnt, USB_BUFSIZE    ;[9]
+    nop2                        ;[10,11]
 
 
 ;--------------------------------------------------------------------------------------------------------------

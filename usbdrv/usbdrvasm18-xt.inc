@@ -155,16 +155,16 @@ foundK:                         ;[-15]
 ; push more registers and initialize values while we sample the first bits:
 ;----------------------------------------------------------------------------
 haveTwoBitsK:
-    push    x1                  ;[0] ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    push    x2                  ;[1] ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    push    x3                  ;[2] ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    nop2                        ;[3,4] ;IMPORTANT added nop2 for AVTxt
-    nop                         ;[5]   ;IMPORTANT added nop for AVTxt
-    ldi     x2, 1<<USBPLUS      ;[6] [rx loop init] current line state is K state. D+=="1", D-=="0"
-    push    x5                  ;[7] used by tx loop for bitcnt ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    push    cnt                 ;[9]  ;IMPORTANT AVRxt -1 cycle (1 cycle)
-    nop                         ;[10] ;IMPORTANT added nop for AVTxt
-    ldi     cnt, USB_BUFSIZE    ;[11]
+    push    x1                  ;[0]     ;IMPORTANT AVRxt -1 cycle (1 cycle)
+    push    x2                  ;[1]     ;IMPORTANT AVRxt -1 cycle (1 cycle)
+    push    x3                  ;[2]     ;IMPORTANT AVRxt -1 cycle (1 cycle)
+    nop2                        ;[3,4]   ;IMPORTANT added nop2 for AVTxt
+    nop                         ;[5]     ;IMPORTANT added nop for AVTxt
+    ldi     x2, 1<<USBPLUS      ;[6]     [rx loop init] current line state is K state. D+=="1", D-=="0"
+    push    x5                  ;[7]     used by tx loop for bitcnt ;IMPORTANT AVRxt -1 cycle (1 cycle)
+    push    cnt                 ;[8]     ;IMPORTANT AVRxt -1 cycle (1 cycle)
+    ldi     cnt, USB_BUFSIZE    ;[9]
+    nop2                        ;[10,11] ;IMPORTANT added nop2 for AVTxt
 
 
 ;--------------------------------------------------------------------------------------------------------------

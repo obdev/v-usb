@@ -162,9 +162,9 @@ haveTwoBitsK:
     ;nop                        ;[5] ;IMPORTANT removed nop because AVRxm is +1 cycle above at [-3]
     ldi     x2, 1<<USBPLUS      ;[6] [rx loop init] current line state is K state. D+=="1", D-=="0"
     push    x5                  ;[7] used by tx loop for bitcnt 
-    push    cnt                 ;[9]  
-    nop                         ;[10] 
-    ldi     cnt, USB_BUFSIZE    ;[11]
+    push    cnt                 ;[8]   
+    ldi     cnt, USB_BUFSIZE    ;[9]
+    nop2                        ;[10,11]
 
 
 ;--------------------------------------------------------------------------------------------------------------
