@@ -23,7 +23,7 @@
 //////////////////////////////////////////////////////////////////
 
 #define USB_VID   0x16c0
-#define USB_PID   0x05dc
+#define USB_PID   0x05df
 
 #include <stdio.h>
 #include <stdint.h>
