@@ -410,6 +410,12 @@ usbMFTimeout:
 #       include "usbdrvasm18-xt.inc"
 #   elif USB_CFG_CLOCK_KHZ == 20000
 #       include "usbdrvasm20-xt.inc"
+#   elif USB_CFG_CLOCK_KHZ == 24000
+#       include "usbdrvasm24-xt.inc"
+#   elif USB_CFG_CLOCK_KHZ == 32000
+#       include "usbdrvasm315-xt.inc"
+#   elif USB_CFG_CLOCK_KHZ == 32000
+#       include "usbdrvasm32-xt.inc"
 #   else
 #       error "USB_CFG_CLOCK_KHZ is not one of the supported rates!"
 #   endif
@@ -436,6 +442,12 @@ usbMFTimeout:
 #       include "usbdrvasm18-xm.inc"
 #   elif USB_CFG_CLOCK_KHZ == 20000
 #       include "usbdrvasm20-xm.inc"
+#   elif USB_CFG_CLOCK_KHZ == 24000
+#       include "usbdrvasm24-xm.inc"
+#   elif USB_CFG_CLOCK_KHZ == 32000
+#       include "usbdrvasm315-xm.inc"
+#   elif USB_CFG_CLOCK_KHZ == 32000
+#       include "usbdrvasm32-xm.inc"
 #   else
 #       error "USB_CFG_CLOCK_KHZ is not one of the supported rates!"
 #   endif
