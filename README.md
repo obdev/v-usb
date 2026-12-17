@@ -24,10 +24,15 @@ AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
 - Does NOT clear interrupt flags on ISR entry.
 - Has different cycle counts for many opcodes.
 - You must use the new VPORT for bit access routines.
-- general-purpose register file has its own separate address space,
+- General-purpose register file has its own separate address space,
   it does NOT map to 0x0000 as legacy AVR does. As a result some
   assembly code methods do not work on this architecture.
 - Does have four new GPIO registers, GPIO_GPIOR0 though GPIO_GPIOR3
+- Entering a normal priority (Level 0) interrupt doesn't even clear
+  the Global Interrupt Enable (I) bit in SREG the way classic AVRe did.
+  Instead, the CPUINT controller sets the Level 0 Interrupt Executing
+  (LVL0EX) status flag, which blocks other Level 0 interrupts until
+  RETI runs (while still allowing a Level 1 high-priority interrupt).
 
 # What is in this Repository?
 
