@@ -3,6 +3,7 @@
 V-USB-X is a firmware-only USB driver adding support for
 new AVR microcontroller architectures. (AVRxt & AVRxm)
 Original V-USB was designed for legacy AVR architectures (AVRe, AVRe+)
+Based on original code from V-USB <http://www.obdev.at/vusb/>.
 
 Their is currently 4 AVR architectures:
 - AVRe / AVRe+: Legacy/classic AVR — classic ATmega (e.g., ATmega8, ATmega328P, ATmega2560), classic ATtiny (e.g., ATtiny25/45/85, ATtiny24/44/84, ATtiny2313), and legacy AT90USB/AT90CAN/AT90PWM series.
@@ -13,11 +14,16 @@ Their is currently 4 AVR architectures:
 # Current Release Status support
 - AVRe:  Supported Now
 - AVRe+: Supported Now
-- AVRxt: Supported Now
+- AVRxt: Supported Now 
 - AVRxm: Supported Now
 - AVRrc: Possible future development
 
-Based on original code from V-USB <http://www.obdev.at/vusb/>.
+## Supported Clock Speeds
+| AVR Architecture | External Crystal (XTL) | Internal Oscillator (OSC) |
+|:---|:---|:---|
+| AVRe / AVRe+ | 12, 16, 18, 18+CRC, 20 MHz | 12.8, 16.5 MHz |
+| AVRxt | 12, 16, 18, 18+CRC, 20 MHz | 12.8, 16.5, 19.5 MHz |
+| AVRxm | 12, 16, 18, 18+CRC, 20, 24, 31.5 MHz | 12.8, 16.5, 19.5, 24, 31.5 MHz |
 
 # What is so different on new AVR architectures?
 AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
