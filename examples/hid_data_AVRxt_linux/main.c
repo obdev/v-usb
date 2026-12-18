@@ -1,7 +1,7 @@
 /////////////////////////////////////////////////////////////////////
 //
 // Author:  12oClocker
-// License: GNU GPL (see License.txt)
+// License: GNU GPLv3
 // Date:    08-01-2020
 //
 /////////////////////////////////////////////////////////////////////
@@ -70,7 +70,7 @@ static inline void use_internal_osc()
 {
 	//set compile_config.sh CFG_OSC=0x02 # 0x02 = Run at 20MHz, 0x01 = Run at 16MHz
 	//program.sh will use the same CFG_OSC during flashing of the mcu
-	//usb will trim the clock to 16.5MHz or 20MHz later
+	//usb will trim the clock to 19.5MHz or 16.5MHz or 12.8MHz later
 	//programming fuses will set BOD, and 16MHz or 20MHz
 	//datasheet pg550 BODLEVEL2 only guaranteed to 10MHz
 	_PROTECTED_WRITE(CLKCTRL_MCLKCTRLB,0x00);            //no prescaler = 0x00, prescaler enable = CLKCTRL_PEN_bm (default prescaler is div2)
@@ -79,10 +79,10 @@ static inline void use_internal_osc()
 
 void main(void) __attribute__((noreturn));  void main(void)
 {
-	#if F_CPU == 12000000 || F_CPU == 15000000 || F_CPU == 16000000 || F_CPU == 18000000 || F_CPU == 20000000
+	#if F_CPU == 12000000 || F_CPU == 15000000 || F_CPU == 16000000 || F_CPU == 18000000 || F_CPU == 20000000 || F_CPU == 24000000 || F_CPU == 32000000
 	use_ext_clk();
-	#elif F_CPU == 12800000 || F_CPU == 16500000 || F_CPU == 19500000
-	use_internal_osc(); // V-USB will trim to 16.5MHz or 12.8MHz (if you use VUSB in a bootloader, trim CLKCTRL_OSC20MCALIBA in your main app too!)
+	#elif F_CPU == 12800000 || F_CPU == 16500000 || F_CPU == 19500000 || F_CPU == 31500000
+	use_internal_osc(); //USB.c will trim to 19.5MHz or 16.5MHz or 12.8MHz (if you use VUSB in a bootloader, trim CLKCTRL_OSC20MCALIBA in your main app too!)
 	#else
 	error "F_CPU is not valid for main.c"
 	#endif
