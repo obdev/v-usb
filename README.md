@@ -34,7 +34,7 @@ AVRxt AVRxm architecture differences (vs AVRe legacy architecture)
   it does NOT map to 0x0000 as legacy AVR does. As a result some
   assembly code methods do not work on this architecture.
 - Does have four new GPIO registers, GPIO_GPIOR0 though GPIO_GPIOR3
-- Entering a normal priority (Level 0) interrupt doesn't even clear
+- Entering a normal priority (Level 0) interrupt does not clear
   the Global Interrupt Enable (I) bit in SREG the way classic AVRe did.
   Instead, the CPUINT controller sets the Level 0 Interrupt Executing
   (LVL0EX) status flag, which blocks other Level 0 interrupts until
