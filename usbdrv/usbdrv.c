@@ -22,7 +22,9 @@ documentation of the entire driver.
 uchar usbRxBuf[2*USB_BUFSIZE];  /* raw RX buffer: PID, 8 bytes data, 2 bytes CRC */
 uchar       usbInputBufOffset;  /* offset in usbRxBuf used for low level receiving */
 uchar       usbDeviceAddr;      /* assigned during enumeration, defaults to 0 */
+#ifndef usbNewDeviceAddr        /* for AVRxt AVRxm we use GPIO_GPIOR0 for "in" bit access instruction */
 uchar       usbNewDeviceAddr;   /* device ID which should be set after status phase */
+#endif
 uchar       usbConfiguration;   /* currently selected configuration. Administered by driver, but not used */
 volatile schar usbRxLen;        /* = 0; number of bytes in usbRxBuf; 0 means free, -1 for flow control */
 uchar       usbCurrentTok;      /* last token received or endpoint number for last OUT token if != 0 */

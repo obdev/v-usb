@@ -340,3 +340,11 @@ Scroll down to the bottom to see the most recent changes.
   - New 18 MHz module which checks CRC.
 
 * Release 2026-11-23
+  - Driver improvements
+  - Changes to how V-USB is licensed and how USB IDs are documented.
+
+* Release 2026-12-15
+  - Added AVRxt AVRxm architecture support
+  - Newly supported oscillator frequencies added.
+
+  
