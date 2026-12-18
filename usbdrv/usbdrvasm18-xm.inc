@@ -382,8 +382,8 @@ txBitLoop:                  ; the loop sends the first 7 bits of the byte
     ror     shift           ;[1]
     ror     x2              ;[2] transfers the last sent bit to the stuffing history
 didStuffN:
-    nop                     ;[3]
-    nop                     ;[4]
+    nop2                    ;[3]
+                            ;[4]
     cpi     x2, 0xfc        ;[5] if we sent six consecutive ones
     brcc    bitstuffN       ;[6]
     lsr     bitcnt          ;[7]
@@ -490,8 +490,8 @@ didunstuff4:
 didunstuff5:
     nop2                        ;[8] load the higher crc xor-byte and store it for later use
                                 ;[9] lpm needs 3 cycles
-    nop                         ;[10]           
-    nop                         ;[11] load the lower crc xor byte address
+    nop2                        ;[10]           
+                                ;[11] load the lower crc xor byte address
 
 ; bit6                          
     in      x1, USBIN           ;[0] sample line state
@@ -504,8 +504,8 @@ didunstuff5:
 didunstuff6:
     nop2                        ;[7] load the lower xor crc byte
                                 ;[8] lpm needs 3 cycles
-    nop                         ;[9]
-    nop                         ;[10] xor the old high crc byte with the low xor-byte
+    nop2                        ;[9]
+                                ;[10] xor the old high crc byte with the low xor-byte
     nop                         ;[11] move the new high order crc value from temp to its destination
             
 ; bit7                          
@@ -563,8 +563,8 @@ unstuff6:                       ;[7] this is the jump delay of rjmp unstuffX
                                 ;[6] jump delay of rjmp didunstuffX 
 
 unstuff7:                       ;[7] this is the jump delay of rjmp unstuffX
-    nop                         ;[8]
-    nop                         ;[9]
+    nop2                        ;[8]
+                                ;[9]
     ori     shift, 0x80         ;[10] invert the last received bit to prevent furhter unstuffing
     andi    x3, 0x7F            ;[11] mark this bit as inverted (will be corrected before storing shift)
     in      x1, USBIN           ;[0] we have some free cycles so we could check for bit stuffing errors
