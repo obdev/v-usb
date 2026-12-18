@@ -444,7 +444,7 @@ usbMFTimeout:
 #       include "usbdrvasm20-xm.inc"
 #   elif USB_CFG_CLOCK_KHZ == 24000
 #       include "usbdrvasm24-xm.inc"
-#   elif USB_CFG_CLOCK_KHZ == 32000
+#   elif USB_CFG_CLOCK_KHZ == 31500
 #       include "usbdrvasm315-xm.inc"
 #   elif USB_CFG_CLOCK_KHZ == 32000
 #       include "usbdrvasm32-xm.inc"
